@@ -62,7 +62,7 @@
     .hero-video-wrapper {
       position: absolute; inset: 0; z-index: 0; overflow: hidden;
     }
-    .hero-video-wrapper iframe {
+    .hero-video-wrapper video {
       position: absolute;
       top: 50%; left: 50%;
       /* scale to always cover the container (16:9 aspect ratio) */
@@ -70,7 +70,7 @@
       height: max(100%, 56.25vw);
       transform: translate(-50%, -50%);
       pointer-events: none;
-      border: none;
+      object-fit: cover;
     }
     /* Gradient overlay on top of video */
     .hero::before {
@@ -664,12 +664,10 @@
 <!-- ═══════════════════════════════════════ HERO -->
 <section class="hero" id="hero">
     <div class="hero-video-wrapper">
-    <iframe
-      src="https://www.youtube.com/embed/JWGuWaTpXB4?autoplay=1&mute=1&loop=1&playlist=JWGuWaTpXB4&controls=0&showinfo=0&rel=0&disablekb=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    <video
+      src="video/UNIE Universidad - Más Now y Menos Yesterday.mp4"
+      autoplay muted loop playsinline
+    ></video>
   </div>
   <div class="hero-inner">
     <div class="hero-content">
