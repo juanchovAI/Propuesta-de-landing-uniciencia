@@ -1158,17 +1158,25 @@
 </script>
 
 <script>
-  // Safari autoplay fallback
   var v = document.getElementById('hero-video');
   if (v) {
     v.muted = true;
-    var p = v.play();
-    if (p !== undefined) {
-      p.catch(function() {
-        v.muted = true;
-        v.play();
-      });
+
+    function tryPlay() {
+      v.muted = true;
+      v.play().catch(function() {});
     }
+
+    // Intento inmediato
+    tryPlay();
+
+    // Si Safari lo bloquea, reproducir al primer gesto del usuario
+    ['click', 'scroll', 'touchstart', 'mousemove', 'keydown'].forEach(function(evt) {
+      document.addEventListener(evt, function handler() {
+        tryPlay();
+        document.removeEventListener(evt, handler);
+      }, { once: true });
+    });
   }
 </script>
 
