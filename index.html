@@ -666,7 +666,9 @@
     <div class="hero-video-wrapper">
     <video
       src="video/UNIE Universidad - Más Now y Menos Yesterday.mp4"
-      autoplay muted loop playsinline
+      autoplay muted loop playsinline webkit-playsinline
+      preload="auto"
+      id="hero-video"
     ></video>
   </div>
   <div class="hero-inner">
@@ -1153,6 +1155,21 @@
     hamburger.classList.remove('active');
     mobileNav.classList.remove('open');
   }));
+</script>
+
+<script>
+  // Safari autoplay fallback
+  var v = document.getElementById('hero-video');
+  if (v) {
+    v.muted = true;
+    var p = v.play();
+    if (p !== undefined) {
+      p.catch(function() {
+        v.muted = true;
+        v.play();
+      });
+    }
+  }
 </script>
 
 </body>
