@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNICIENCIA – Tu Hub Universitario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:    #003372;
+      --red:     #ff2e33;
+      --lime:    #9dff00;
+      --purple:  #6b4fff;
+      --cyan:    #00d9ff;
+      --orange:  #ff9500;
+      --pink:    #e01e8e;
+      --light-blue: #71a9f7;
+      --gray:    #4a5565;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: #111; overflow-x: hidden; }
+
+    /* ═══════════ NAVIGATION ═══════════ */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--blue);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(24px, 13.3vw, 200px);
+      height: 52px;
+    }
+    .nav-logo {
+      font-size: 18px; font-weight: 700; color: #fff;
+      letter-spacing: -.02em; text-decoration: none;
+    }
+    .nav-links {
+      display: flex; gap: 24px; list-style: none;
+    }
+    .nav-links a {
+      color: #fff; text-decoration: none; font-size: 14px; opacity: .9;
+      transition: opacity .2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .btn-nav {
+      background: #ff2e33e0; color: #fff; border: none;
+      padding: 0 20px; height: 36px; border-radius: 10px;
+      font-size: 14px; font-family: inherit; cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-nav:hover { background: var(--red); }
+
+    /* ═══════════ HERO ═══════════ */
+    .hero {
+      position: relative; height: 600px; overflow: hidden;
+      background: linear-gradient(135deg, #003372 0%, #1a4a8a 40%, #2d6ba8 70%, #71a9f7 100%);
+    }
+    /* Video background */
+    .hero-video-wrapper {
+      position: absolute; inset: 0; z-index: 0; overflow: hidden;
+    }
+    .hero-video-wrapper iframe {
+      position: absolute;
+      top: 50%; left: 50%;
+      /* scale to always cover the container (16:9 aspect ratio) */
+      width: max(100%, 177.78vh);
+      height: max(100%, 56.25vw);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      border: none;
+    }
+    /* Gradient overlay on top of video */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to right, #003372f0 0%, #003372cc 55%, #003372a0 100%);
+      pointer-events: none;
+    }
+ 
+  
+    .hero-inner {
+      position: relative; z-index: 3;
+      max-width: 1500px; margin: 0 auto;
+      padding: 0 clamp(24px, 13.3vw, 200px);
+      height: 100%; display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-content { max-width: 620px; }
+    .hero h1 {
+      font-size: clamp(36px, 4vw, 60px); font-weight: 800;
+      color: #fff; line-height: 1.05; margin-bottom: 24px;
+    }
+    .hero p {
+      font-size: 20px; color: rgba(255,255,255,.9); line-height: 1.4;
+      margin-bottom: 32px; max-width: 540px;
+    }
+    .hero-ctas { display: flex; gap: 16px; margin-bottom: 48px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #ff2e33e0; color: #fff;
+      padding: 0 28px; height: 60px; border-radius: 10px;
+      font-size: 16px; font-weight: 600; font-family: inherit;
+      border: none; cursor: pointer; transition: background .2s, transform .15s;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--red); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-flex; align-items: center;
+      background: rgba(255,255,255,.1); color: #fff;
+      padding: 0 28px; height: 60px; border-radius: 10px;
+      font-size: 16px; font-weight: 600; font-family: inherit;
+      border: 2px solid #fff; cursor: pointer; transition: background .2s, transform .15s;
+      text-decoration: none;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.18); transform: translateY(-1px); }
+    .hero-stats { display: flex; gap: 40px; }
+    .stat { display: flex; flex-direction: column; }
+    .stat-num { font-size: 28px; font-weight: 800; color: #fff; line-height: 1; }
+    .stat-label { font-size: 13px; color: rgba(255,255,255,.7); margin-top: 4px; }
+
+    /* ═══════════ SECTION WRAPPER ═══════════ */
+    .section {
+      max-width: 1500px; margin: 0 auto;
+      padding: 80px clamp(24px, 12.1vw, 182px) 0;
+    }
+    .section-full { width: 100%; padding: 80px clamp(24px, 12.1vw, 182px) 0; }
+
+    /* ═══════════ SECTION HEADER ═══════════ */
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-header h2 {
+      font-size: clamp(32px, 4vw, 60px); font-weight: 800;
+      color: var(--blue); line-height: 1; position: relative; display: inline-block;
+    }
+    .section-header h2.white { color: #fff; }
+    .lime-bar {
+      width: 96px; height: 4px; background: var(--lime);
+      margin: 16px auto 0;
+    }
+    .section-header p { margin-top: 16px; font-size: 18px; color: var(--gray); }
+    .section-header p.white { color: rgba(255,255,255,.8); }
+
+    /* ═══════════ HUB SECTION ═══════════ */
+    .hub-section { background: #fff; padding-bottom: 80px; }
+    .bento {
+      display: grid;
+      grid-template-columns: 556fr 362.67fr 169.33fr;
+      grid-template-rows: 150px 150px 150px;
+      gap: 16px;
+      width: 100%; max-width: 1136px; margin: 0 auto;
+    }
+    .bento-card {
+      border-radius: 24px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 32px;
+    }
+    /* Big card: col1, rows 1–2 */
+    .bento-big {
+      grid-column: 1; grid-row: 1 / 3; min-height: 316px;
+    }
+    /* Right side, row 1 */
+    .bento-portal     { grid-column: 2; grid-row: 1; }
+    .bento-financiacion { grid-column: 3; grid-row: 1; }
+    /* Right side, row 2 */
+    .bento-convocatorias { grid-column: 2; grid-row: 2; }
+    .bento-calendario    { grid-column: 3; grid-row: 2; }
+    /* Bottom full row (row 3) */
+    .bento-comunidad  { grid-column: 1; grid-row: 3; }
+    .bento-eventos    { grid-column: 2; grid-row: 3; }
+    .bento-bienestar  { grid-column: 3; grid-row: 3; }
+
+    /* Card color themes */
+    .card-blue    { background: linear-gradient(-135deg, #71a9f7d9 0%, #4a8fddbd 50%, #003372d9 100%); }
+    .card-cyan    { background: linear-gradient(-135deg, #00d9ffbf 0%, #00a8ccbf 100%); }
+    .card-lime    { background: linear-gradient(-135deg, #9dff00d9 0%, #7acc00d9 100%); }
+    .card-purple  { background: linear-gradient(-135deg, #6b4fffbf 0%, #5635ddbf 100%); }
+    .card-orange  { background: linear-gradient(-135deg, #ff9500cc 0%, #cc7700cc 100%); }
+    .card-pink    { background: linear-gradient(90deg, #e01e8ebf 0%, #ff2e33b2 50%, transparent 100%); }
+    .card-blueprint { background: linear-gradient(-135deg, #003372cc 0%, #6b4fffcc 100%); }
+    .card-crimson { background: linear-gradient(-135deg, #ff2e33bf 0%, #cc0000d9 100%); }
+
+    /* Big card image bg */
+    .bento-big.card-blue {
+      background: url('imagenes/javier-trueba-iQPr1XkF5F0-unsplash.jpg') center/cover no-repeat;
+    }
+    .bento-big::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(26,74,138,0.82) 0%, rgba(0,51,114,0.72) 60%, rgba(10,31,69,0.88) 100%);
+      z-index: 0;
+    }
+    .bento-big > * { position: relative; z-index: 1; }
+
+    /* Hub card background images */
+    .bento-portal.card-cyan {
+      background-image: linear-gradient(-135deg, #00d9ffbf 0%, #00a8ccbf 100%), url('imagenes/brooke-cagle--uHVRvDr7pg-unsplash.jpg');
+      background-size: cover; background-position: center;
+    }
+    .bento-financiacion.card-lime {
+      background-image: linear-gradient(-135deg, #9dff00d9 0%, #7acc00d9 100%), url('imagenes/michael-marsh-U0dBV_QeiYk-unsplash.jpg');
+      background-size: cover; background-position: center;
+    }
+    .bento-convocatorias.card-purple {
+      background-image: linear-gradient(-135deg, #6b4fffbf 0%, #5635ddbf 100%), url('imagenes/felicia-buitenwerf-Qs_Zkak27Jk-unsplash.jpg');
+      background-size: cover; background-position: center;
+    }
+    .bento-calendario.card-orange {
+      background-image: linear-gradient(-135deg, #ff9500cc 0%, #cc7700cc 100%), url('imagenes/annie-spratt-QckxruozjRg-unsplash.jpg');
+      background-size: cover; background-position: center;
+    }
+    .bento-comunidad.card-pink {
+      background-image: linear-gradient(90deg, #e01e8ebf 0%, #ff2e33b2 50%, rgba(255,46,51,0.4) 100%), url('imagenes/the-jopwell-collection-0UnuYI_HrTA-unsplash.jpg');
+      background-size: cover; background-position: center;
+    }
+    .bento-eventos.card-blueprint {
+      background-image: linear-gradient(-135deg, #003372cc 0%, #6b4fffcc 100%), url('imagenes/charles-deloye-2RouMSg9Rnw-unsplash.jpg');
+      background-size: cover; background-position: center;
+    }
+    .bento-bienestar.card-crimson {
+      background-image: linear-gradient(-135deg, #ff2e33bf 0%, #cc0000d9 100%), url('imagenes/charles-deloye-2RouMSg9Rnw-unsplash(1).jpg');
+      background-size: cover; background-position: center;
+    }
+
+    /* Bento card dot pattern for big card */
+    .bento-big::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.1) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+
+    .badge-new {
+      display: inline-block; background: var(--lime); color: var(--blue);
+      font-size: 12px; font-weight: 700; padding: 8px 16px;
+      border-radius: 9999px; margin-bottom: 12px;
+    }
+    .card-title-lg {
+      font-size: clamp(32px, 3.2vw, 48px); font-weight: 800;
+      color: #fff; line-height: 1.1;
+    }
+    .card-subtitle { font-size: 18px; color: rgba(255,255,255,.9); margin-top: 16px; max-width: 370px; line-height: 1.5; }
+    .card-apply-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;
+      text-decoration: none; opacity: .9;
+    }
+    .card-apply-btn .arrow-circle {
+      width: 48px; height: 48px; border-radius: 9999px;
+      background: rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center;
+    }
+    .card-title-sm {
+      font-size: clamp(18px, 1.6vw, 24px); font-weight: 700; color: #fff; line-height: 1.2;
+    }
+    .card-title-sm.dark { color: var(--blue); }
+    .card-icon { font-size: 32px; margin-bottom: 4px; }
+    .card-label { font-size: 13px; font-weight: 600; color: #fff; margin-top: 4px; }
+    .card-label.dark { color: var(--blue); }
+
+    .card-live {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--lime); font-weight: 600;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{ opacity:1; } 50%{ opacity:.4; } }
+
+    .community-row { display: flex; align-items: center; justify-content: space-between; }
+    .avatars { display: flex; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5);
+      background: rgba(255,255,255,.6);
+    }
+    .avatar:not(:first-child) { margin-left: -12px; }
+
+    /* ═══════════ HERO SLIDER (PROGRAMAS) ═══════════ */
+    .hero-slider {
+      position: relative; width: 100%; height: 600px; overflow: hidden;
+      background: #000;
+    }
+    .hs-track {
+      display: flex; height: 100%;
+      transition: transform .8s cubic-bezier(.77,0,.18,1);
+    }
+    .hs-slide {
+      flex: 0 0 100%; height: 100%;
+      position: relative; background-size: cover; background-position: center;
+    }
+    .hs-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,.88) 0%, rgba(0,0,0,.65) 38%, rgba(0,0,0,.15) 65%, transparent 100%);
+    }
+    .hs-content {
+      position: absolute; left: clamp(40px,10vw,160px); top: 50%;
+      transform: translateY(-50%); max-width: 520px; z-index: 1;
+    }
+    .hs-label {
+      display: block; font-size: 12px; font-weight: 700;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: var(--lime); margin-bottom: 14px;
+    }
+    .hs-title {
+      font-size: clamp(52px,7vw,96px); font-weight: 800;
+      color: #fff; line-height: 1; margin-bottom: 20px; letter-spacing: -.02em;
+    }
+    .hs-desc {
+      font-size: 15px; color: rgba(255,255,255,.78);
+      line-height: 1.65; max-width: 400px; margin-bottom: 14px;
+    }
+    .hs-meta { font-size: 13px; color: rgba(255,255,255,.45); margin-bottom: 32px; }
+    .hs-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1.5px solid rgba(255,255,255,.55); color: #fff;
+      padding: 13px 30px; border-radius: 3px;
+      font-size: 13px; font-weight: 600; font-family: inherit;
+      text-decoration: none; letter-spacing: .06em;
+      transition: background .2s, border-color .2s;
+      background: transparent; cursor: pointer;
+    }
+    .hs-cta:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+    .hs-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25);
+      color: #fff; width: 52px; height: 52px; border-radius: 50%;
+      font-size: 20px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s; z-index: 10; font-family: inherit;
+    }
+    .hs-arrow:hover { background: rgba(255,255,255,.18); }
+    .hs-prev { left: 40px; }
+    .hs-next { right: 40px; }
+    .hs-counter {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 16px;
+      color: #fff; font-size: 14px; font-weight: 600; z-index: 10;
+    }
+    .hs-progress {
+      width: 120px; height: 2px;
+      background: rgba(255,255,255,.25); border-radius: 2px; overflow: hidden;
+    }
+    .hs-bar {
+      height: 100%; background: #fff; border-radius: 2px;
+      transition: width .8s ease;
+    }
+    .hs-total { opacity: .45; }
+
+    /* ═══════════ CAMPUSES SECTION ═══════════ */
+    .campuses-section { background: var(--blue); }
+    .campuses-section .section-header h2 { color: #fff; }
+    .campuses-section .section-header p { color: rgba(255,255,255,.8); }
+    .campuses-grid {
+      display: grid;
+      grid-template-columns: 556fr 556fr;
+      grid-template-rows: auto auto;
+      gap: 16px; max-width: 1136px; margin: 0 auto;
+    }
+    .campus-card {
+      border-radius: 24px; overflow: hidden; position: relative;
+      box-shadow: 0 8px 21px rgba(0,0,0,.1), 0 20px 22px rgba(0,0,0,.1);
+    }
+    .campus-card-big { grid-row: span 2; min-height: 488px; }
+    .campus-card-sm { min-height: 185px; }
+    .campus-card-inner {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 32px;
+    }
+    .campus-bg-1 { background-image: linear-gradient(-135deg, #003372e5 0%, #71a9f7b2 50%, #003372e5 100%), url('sedes/bucaramanga.webp'); background-size: cover; background-position: center; }
+    .campus-bg-2 { background-image: linear-gradient(-135deg, #6b4fffd9 0%, #e01e8ecc 100%), url('sedes/tunja.JPG'); background-size: cover; background-position: center; }
+    .campus-bg-3 { background-image: linear-gradient(-135deg, #ff9500d9 0%, #ff2e33b4 100%), url('sedes/bogota.jpeg'); background-size: cover; background-position: center; }
+    .campus-badge {
+      display: inline-block; background: var(--lime); color: var(--blue);
+      font-size: 12px; font-weight: 700; padding: 8px 16px; border-radius: 9999px;
+    }
+    .campus-name { font-size: clamp(28px, 3.2vw, 48px); font-weight: 800; color: #fff; line-height: 1.1; }
+    .campus-name-sm { font-size: 28px; font-weight: 800; color: #fff; }
+    .campus-addr { font-size: 13px; color: rgba(255,255,255,.7); }
+    .campus-link {
+      display: flex; align-items: center; gap: 8px;
+      color: #fff; font-size: 14px; font-weight: 600;
+      text-decoration: none; opacity: .9;
+    }
+
+    .campuses-cta { text-align: center; padding: 48px 0 80px; }
+    .campuses-cta p { font-size: 14px; color: rgba(255,255,255,.7); margin-bottom: 16px; }
+    .btn-lime {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(to bottom, var(--lime), #7acc00);
+      color: var(--blue); font-size: 18px; font-weight: 700;
+      padding: 0 32px; height: 60px; border-radius: 16px; border: none; cursor: pointer;
+      text-decoration: none; transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 4px 13px rgba(0,0,0,.1), 0 10px 13px rgba(0,0,0,.1);
+    }
+    .btn-lime:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+
+    /* ═══════════ NEWS SECTION ═══════════ */
+    .news-section { background: #fff; padding-bottom: 80px; }
+    .news-section .section { padding-bottom: 48px; }
+    .news-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 32px; max-width: 1036px; margin: 0 auto;
+    }
+    .news-card {
+      border-radius: 16px; overflow: hidden; background: #fff;
+      box-shadow: 0 4px 13px rgba(0,0,0,.1), 0 10px 13px rgba(0,0,0,.1);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .news-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.14); }
+    .news-img {
+      height: 192px; display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+    }
+    .news-body { padding: 24px; }
+    .news-tag {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; padding: 4px 10px; border-radius: 6px;
+      display: inline-block; margin-bottom: 12px;
+    }
+    .news-title { font-size: 18px; font-weight: 700; color: #111; margin-bottom: 8px; line-height: 1.3; }
+    .news-excerpt { font-size: 14px; color: var(--gray); line-height: 1.6; margin-bottom: 16px; }
+    .news-meta { font-size: 12px; color: #9aa3af; }
+
+    /* ═══════════ CTA SECTION ═══════════ */
+    .cta-section {
+      background: #ff2e33e0;
+      padding: 80px clamp(24px, 18.1vw, 272px);
+      text-align: center;
+    }
+    .cta-section h2 { font-size: clamp(28px, 3.2vw, 48px); font-weight: 800; color: #fff; line-height: 1; margin-bottom: 24px; }
+    .cta-section p { font-size: 20px; color: rgba(255,255,255,.9); max-width: 631px; margin: 0 auto 40px; line-height: 1.4; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; color: var(--blue);
+      padding: 0 28px; height: 60px; border-radius: 10px;
+      font-size: 16px; font-weight: 700; font-family: inherit;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+
+    /* ═══════════ NEWSLETTER ═══════════ */
+    .newsletter-section {
+      background: linear-gradient(to right, var(--blue), var(--purple));
+      padding: 64px clamp(24px, 13.3vw, 200px) 0;
+      text-align: center;
+    }
+    .newsletter-section h3 { font-size: 30px; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 12px; }
+    .newsletter-section p { font-size: 16px; color: rgba(255,255,255,.8); margin-bottom: 28px; }
+    .newsletter-form {
+      display: flex; gap: 16px; max-width: 576px; margin: 0 auto; padding-bottom: 64px;
+    }
+    .newsletter-input {
+      flex: 1; height: 50px; border-radius: 10px; border: 1px solid #fff;
+      background: transparent; color: #fff; font-size: 15px; font-family: inherit;
+      padding: 0 24px; outline: none;
+    }
+    .newsletter-input::placeholder { color: rgba(255,255,255,.6); }
+    .btn-lime-sm {
+      height: 50px; padding: 0 24px; border-radius: 10px; border: none;
+      background: var(--lime); color: var(--blue); font-size: 15px; font-weight: 700;
+      font-family: inherit; cursor: pointer; white-space: nowrap;
+      transition: opacity .2s;
+    }
+    .btn-lime-sm:hover { opacity: .9; }
+
+    /* ═══════════ FOOTER ═══════════ */
+    footer {
+      background: var(--blue);
+      padding: 48px clamp(24px, 15.5vw, 232px) 0;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 235px 235px 235px 235px;
+      gap: 32px; padding-bottom: 32px;
+    }
+    .footer-brand .logo { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .footer-brand p { font-size: 14px; color: rgba(255,255,255,.6); line-height: 1.6; margin-bottom: 20px; max-width: 200px; }
+    .footer-social { display: flex; gap: 10px; }
+    .social-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center;
+      font-size: 16px; cursor: pointer; transition: background .2s;
+    }
+    .social-icon:hover { background: rgba(255,255,255,.22); }
+    .footer-col h4 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul li a {
+      font-size: 14px; color: rgba(255,255,255,.65); text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-col ul li a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding: 20px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 14px; color: rgba(255,255,255,.5); }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { font-size: 14px; color: rgba(255,255,255,.5); text-decoration: none; transition: color .2s; }
+    .footer-legal a:hover { color: #fff; }
+
+    /* ═══════════ PROGRAMS TITLE SECTION ═══════════ */
+    .programs-title-section {
+      background: #fff;
+      padding: 80px clamp(24px, 12.1vw, 182px) 60px;
+    }
+
+    /* ═══════════ HAMBURGER MENU ═══════════ */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all .3s;
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-nav {
+      background: var(--blue);
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height .35s ease;
+    }
+    .mobile-nav.open { max-height: 400px; }
+    .mobile-nav ul {
+      list-style: none;
+      padding: 8px clamp(24px, 8vw, 100px) 16px;
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .mobile-nav ul li a {
+      display: block; color: #fff; text-decoration: none;
+      font-size: 15px; padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      opacity: .9; transition: opacity .2s;
+    }
+    .mobile-nav ul li:last-child a { border-bottom: none; }
+    .mobile-nav ul li a:hover { opacity: 1; }
+
+    /* ═══════════ RESPONSIVE ═══════════ */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .bento {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .bento-big { grid-row: span 1; grid-column: span 2; min-height: 260px; }
+      .bento > *:nth-child(2) { grid-column: span 1; }
+      .bento > *:nth-child(3) { grid-column: span 1; }
+      .campuses-grid { grid-template-columns: 1fr; }
+      .campus-card-big { grid-row: span 1; }
+      .news-grid { grid-template-columns: 1fr; max-width: 400px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: 36px; }
+      .newsletter-form { flex-direction: column; }
+      .programs-title-section { padding: 60px clamp(24px, 6vw, 80px) 40px; }
+    }
+    @media (max-width: 600px) {
+      /* Nav */
+      nav { padding: 0 20px; }
+
+      /* Hero */
+      .hero { height: 520px; }
+      .hero-inner { padding: 0 20px; }
+      .hero h1 { font-size: clamp(28px, 8vw, 36px); }
+      .hero p { font-size: 15px; margin-bottom: 24px; }
+      .hero-stats { flex-wrap: wrap; gap: 20px; }
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas a { text-align: center; justify-content: center; }
+      .btn-primary, .btn-outline { height: 52px; font-size: 15px; }
+
+      /* Bento – reset all explicit desktop positions, 2-column mobile grid */
+      .bento {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        gap: 12px;
+      }
+      /* Reset every card's explicit desktop grid position */
+      .bento-big, .bento-portal, .bento-financiacion,
+      .bento-convocatorias, .bento-calendario,
+      .bento-comunidad, .bento-eventos, .bento-bienestar {
+        grid-column: auto;
+        grid-row: auto;
+      }
+      /* Full-width cards */
+      .bento-big      { grid-column: 1 / -1; min-height: 200px; padding: 24px; }
+      .bento-comunidad { grid-column: 1 / -1; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; }
+      /* All other cards auto-pair side by side: Portal|Financiación, Convocatorias|Calendario, Eventos|Bienestar */
+      .bento-card     { padding: 20px; border-radius: 18px; min-height: 110px; }
+
+      /* Programs title */
+      .programs-title-section { padding: 48px 20px 32px; }
+
+      /* Hero slider */
+      .hero-slider { height: 480px; }
+      .hs-content  { left: 20px; max-width: calc(100% - 40px); }
+      .hs-title    { font-size: clamp(36px, 10vw, 56px); }
+      .hs-desc     { font-size: 13px; }
+      .hs-prev     { left: 12px; width: 42px; height: 42px; font-size: 16px; }
+      .hs-next     { right: 12px; width: 42px; height: 42px; font-size: 16px; }
+
+      /* Campuses */
+      .campuses-section .section-header { padding: 0 20px; }
+      .campus-card-big  { min-height: 280px; }
+      .campus-card-sm   { min-height: 160px; }
+
+      /* News */
+      .news-grid { max-width: 100%; }
+
+      /* CTA / Newsletter */
+      .cta-btns { flex-direction: column; align-items: center; }
+      .cta-section { padding: 60px 20px; }
+      .newsletter-section { padding: 48px 20px 0; }
+      .newsletter-form { flex-direction: column; }
+
+      /* Footer */
+      .footer-top { grid-template-columns: 1fr; }
+      footer { padding: 40px 20px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">UNICIENCIA</a>
+  <ul class="nav-links">
+    <li><a href="#">Inicio</a></li>
+    <li><a href="#programas">Programas</a></li>
+    <li><a href="#escuelas">Escuelas</a></li>
+    <li><a href="#estudiantes">Estudiantes</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="btn-nav" onclick="document.getElementById('inscripcion').scrollIntoView({behavior:'smooth'})">Inscríbete</button>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <ul>
+    <li><a href="#">Inicio</a></li>
+    <li><a href="#programas">Programas</a></li>
+    <li><a href="#escuelas">Escuelas</a></li>
+    <li><a href="#estudiantes">Estudiantes</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#inscripcion" style="color:var(--lime);font-weight:700;">Inscríbete →</a></li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════ HERO -->
+<section class="hero" id="hero">
+    <div class="hero-video-wrapper">
+    <iframe
+      src="https://www.youtube.com/embed/JWGuWaTpXB4?autoplay=1&mute=1&loop=1&playlist=JWGuWaTpXB4&controls=0&showinfo=0&rel=0&disablekb=1"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <h1>¿Estás listo para<br>cambiar tu vida?</h1>
+      <p>Ahora es el momento de transformar tu futuro. Descubre nuestros programas académicos de excelencia y únete a una comunidad de innovadores.</p>
+      <div class="hero-ctas">
+        <a href="#inscripcion" class="btn-primary">
+          Inscríbete Ahora
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#programas" class="btn-outline">Conoce los Programas</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">+15,000</span>
+          <span class="stat-label">Estudiantes Activos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">+10</span>
+          <span class="stat-label">Programas Ofrecidos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Sedes en Colombia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ HUB SECTION -->
+<div class="hub-section" id="estudiantes">
+  <div class="section">
+    <div class="section-header">
+      <h2>Tu Hub Universitario</h2>
+      <div class="lime-bar"></div>
+    </div>
+
+    <div class="bento">
+      <!-- Big card: Inscripción 2026 -->
+      <div class="bento-card bento-big card-blue" id="inscripcion" style="justify-content:space-between;">
+        <div>
+          <span class="badge-new">¡Nuevo!</span>
+          <div class="card-title-lg">Inscripción<br>2026</div>
+          <p class="card-subtitle">Inscríbete ahora y asegura tu lugar en la mejor universidad</p>
+        </div>
+        <a href="#" class="card-apply-btn">
+          Aplica Ya
+          <div class="arrow-circle">
+            <svg width="18" height="18" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </a>
+      </div>
+
+      <!-- Portal Estudiante -->
+      <div class="bento-card bento-portal card-cyan" style="justify-content:space-between;">
+        <div>
+          <div class="card-title-sm">Portal<br>Estudiante</div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <div style="background:rgba(255,255,255,.3);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;">
+            <svg width="16" height="16" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financiación -->
+      <div class="bento-card bento-financiacion card-lime" style="align-items:center;justify-content:center;text-align:center;">
+        <div>
+          <div class="card-icon">💰</div>
+          <div class="card-title-sm dark">Financiación</div>
+        </div>
+      </div>
+
+      <!-- Convocatorias -->
+      <div class="bento-card bento-convocatorias card-purple" style="justify-content:space-between;">
+        <div>
+          <div style="width:12px;height:12px;border-radius:50%;background:var(--lime);margin-bottom:8px;"></div>
+          <div class="card-title-sm">Convocatorias</div>
+        </div>
+        <div style="background:rgba(255,255,255,.3);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;align-self:flex-end;">
+          <span style="font-size:18px;">📢</span>
+        </div>
+      </div>
+
+      <!-- Calendario -->
+      <div class="bento-card bento-calendario card-orange" style="align-items:center;justify-content:center;text-align:center;">
+        <div>
+          <div class="card-icon">📅</div>
+          <div class="card-label">Calendario</div>
+        </div>
+      </div>
+
+      <!-- Únete a la Comunidad -->
+      <div class="bento-card bento-comunidad card-pink" style="flex-direction:row;align-items:center;justify-content:space-between;">
+        <div style="max-width:200px;">
+          <div class="card-title-sm" style="font-size:clamp(16px,1.5vw,22px);">Únete a la<br>Comunidad</div>
+          <p style="font-size:13px;color:rgba(255,255,255,.85);margin-top:6px;">+15,000 estudiantes activos</p>
+        </div>
+        <div class="avatars">
+          <div class="avatar" style="background:rgba(255,255,255,.8);"></div>
+          <div class="avatar" style="background:rgba(255,255,255,.6);"></div>
+          <div class="avatar" style="background:rgba(255,255,255,.4);"></div>
+        </div>
+      </div>
+
+      <!-- Eventos -->
+      <div class="bento-card bento-eventos card-blueprint" style="justify-content:space-between;">
+        <div>
+          <div class="card-live"><div class="live-dot"></div> En Vivo</div>
+        </div>
+        <div>
+          <div class="card-title-sm">Eventos</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+            <span style="font-size:13px;color:rgba(255,255,255,.7);">📍 Auditorio Central</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bienestar -->
+      <div class="bento-card bento-bienestar card-crimson" style="align-items:center;justify-content:center;text-align:center;">
+        <div>
+          <div class="card-icon">⚽</div>
+          <div class="card-label">Bienestar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PROGRAMS TITLE -->
+<div class="programs-title-section">
+  <div class="section-header">
+    <h2>Nuestros Programas</h2>
+    <div class="lime-bar"></div>
+    <p>Descubre la oferta académica que transformará tu futuro</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PROGRAMS -->
+<section class="hero-slider" id="programas">
+  <div class="hs-track" id="hsTrack">
+
+    <!-- 1: Derecho -->
+    <div class="hs-slide" style="background-image:url('programas/derecho.jpg');">
+      <div class="hs-overlay"></div>
+      <div class="hs-content">
+        <span class="hs-label">Ciencias Jurídicas</span>
+        <h2 class="hs-title">Derecho</h2>
+        <p class="hs-desc">Formación en derecho nacional e internacional con énfasis en los retos jurídicos del siglo XXI.</p>
+        <div class="hs-meta">10 Semestres &nbsp;·&nbsp; Pregrado</div>
+        <a href="#inscripcion" class="hs-cta">Inscríbete &nbsp;→</a>
+      </div>
+    </div>
+
+    <!-- 2: Administración -->
+    <div class="hs-slide" style="background-image:url('programas/adminitracion%20de%20empresas.jpg');">
+      <div class="hs-overlay"></div>
+      <div class="hs-content">
+        <span class="hs-label">Administración</span>
+        <h2 class="hs-title">Administración<br>de Empresas</h2>
+        <p class="hs-desc">Desarrolla habilidades gerenciales, financieras y estratégicas para liderar organizaciones en entornos globales.</p>
+        <div class="hs-meta">8 Semestres &nbsp;·&nbsp; Pregrado</div>
+        <a href="#inscripcion" class="hs-cta">Inscríbete &nbsp;→</a>
+      </div>
+    </div>
+
+    <!-- 3: Contaduría -->
+    <div class="hs-slide" style="background-image:url('programas/contabilidad.jpg');">
+      <div class="hs-overlay"></div>
+      <div class="hs-content">
+        <span class="hs-label">Ciencias Económicas</span>
+        <h2 class="hs-title">Contaduría<br>Pública</h2>
+        <p class="hs-desc">Forma contadores con sólidos conocimientos en finanzas, auditoría y gestión empresarial para el entorno global.</p>
+        <div class="hs-meta">9 Semestres &nbsp;·&nbsp; Pregrado</div>
+        <a href="#inscripcion" class="hs-cta">Inscríbete &nbsp;→</a>
+      </div>
+    </div>
+
+    <!-- 4: Economía -->
+    <div class="hs-slide" style="background-image:url('programas/economia.jpg');">
+      <div class="hs-overlay"></div>
+      <div class="hs-content">
+        <span class="hs-label">Ciencias Económicas</span>
+        <h2 class="hs-title">Economía</h2>
+        <p class="hs-desc">Analiza y comprende los fenómenos económicos locales y globales para diseñar políticas de desarrollo sostenible.</p>
+        <div class="hs-meta">9 Semestres &nbsp;·&nbsp; Pregrado</div>
+        <a href="#inscripcion" class="hs-cta">Inscríbete &nbsp;→</a>
+      </div>
+    </div>
+
+    <!-- 5: Ingeniería Industrial -->
+    <div class="hs-slide" style="background-image:url('programas/ing%20industrial.avif');">
+      <div class="hs-overlay"></div>
+      <div class="hs-content">
+        <span class="hs-label">Ingeniería</span>
+        <h2 class="hs-title">Ingeniería<br>Industrial</h2>
+        <p class="hs-desc">Optimiza procesos productivos y cadenas de suministro para mejorar la eficiencia y competitividad de las organizaciones.</p>
+        <div class="hs-meta">10 Semestres &nbsp;·&nbsp; Pregrado</div>
+        <a href="#inscripcion" class="hs-cta">Inscríbete &nbsp;→</a>
+      </div>
+    </div>
+
+    <!-- 6: Ingeniería de Sistemas -->
+    <div class="hs-slide" style="background-image:url('programas/ing%20de%20sistemas.jpg');">
+      <div class="hs-overlay"></div>
+      <div class="hs-content">
+        <span class="hs-label">Ingeniería</span>
+        <h2 class="hs-title">Ingeniería<br>de Sistemas</h2>
+        <p class="hs-desc">Forma profesionales capaces de diseñar, desarrollar y gestionar sistemas de información con impacto global.</p>
+        <div class="hs-meta">10 Semestres &nbsp;·&nbsp; Pregrado</div>
+        <a href="#inscripcion" class="hs-cta">Inscríbete &nbsp;→</a>
+      </div>
+    </div>
+
+    <!-- 7: Diseño de Modas -->
+    <div class="hs-slide" style="background-image:url('programas/dise%C3%B1o%20de%20modas.jpg');">
+      <div class="hs-overlay"></div>
+      <div class="hs-content">
+        <span class="hs-label">Artes y Diseño</span>
+        <h2 class="hs-title">Diseño<br>de Modas</h2>
+        <p class="hs-desc">Desarrolla tu talento creativo y domina las tendencias de la industria fashion con proyección internacional.</p>
+        <div class="hs-meta">8 Semestres &nbsp;·&nbsp; Pregrado</div>
+        <a href="#inscripcion" class="hs-cta">Inscríbete &nbsp;→</a>
+      </div>
+    </div>
+
+    <!-- 8: Publicidad -->
+    <div class="hs-slide" style="background-image:url('programas/publicidad.jpg');">
+      <div class="hs-overlay"></div>
+      <div class="hs-content">
+        <span class="hs-label">Comunicación</span>
+        <h2 class="hs-title">Publicidad</h2>
+        <p class="hs-desc">Crea estrategias comunicativas innovadoras que conecten marcas con audiencias en el mundo digital y tradicional.</p>
+        <div class="hs-meta">8 Semestres &nbsp;·&nbsp; Pregrado</div>
+        <a href="#inscripcion" class="hs-cta">Inscríbete &nbsp;→</a>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="hs-arrow hs-prev" id="hsPrev">&#8592;</button>
+  <button class="hs-arrow hs-next" id="hsNext">&#8594;</button>
+
+  <div class="hs-counter">
+    <span id="hsCurrent">01</span>
+    <div class="hs-progress"><div class="hs-bar" id="hsBar" style="width:12.5%"></div></div>
+    <span class="hs-total">08</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ CAMPUSES -->
+<div class="campuses-section section-full" id="escuelas">
+  <div class="section-header" style="padding-bottom:0;">
+    <h2 class="white">Nuestras Sedes</h2>
+    <div class="lime-bar"></div>
+    <p class="white">Presencia en las principales ciudades de Colombia</p>
+  </div>
+
+  <div style="max-width:1136px;margin:48px auto 0;padding:0 clamp(0px,12.1vw,0px);">
+    <div class="campuses-grid">
+      <!-- Main campus: Bucaramanga -->
+      <div class="campus-card campus-card-big campus-bg-1">
+        <div class="campus-card-inner">
+          <div>
+            <span class="campus-badge">Sede Principal</span>
+            <div class="campus-name" style="margin-top:16px;">Bucaramanga</div>
+          </div>
+          <div>
+            <div style="font-size:12px;color:rgba(255,255,255,.6);margin-bottom:4px;">Sede A</div>
+            <div style="font-size:15px;color:#fff;font-weight:500;margin-bottom:16px;">Carrera 12 # 37-14</div>
+            <a href="#" class="campus-link">
+              Ver en mapa
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medellín -->
+      <div class="campus-card campus-card-sm campus-bg-2">
+        <div class="campus-card-inner" style="padding:24px;">
+          <div>
+            <span style="font-size:12px;color:rgba(255,255,255,.7);">Sede Oriente</span>
+            <div class="campus-name-sm">Tunja
+              
+            </div>
+          </div>
+          <a href="#" class="campus-link">Ver sede →</a>
+        </div>
+      </div>
+
+      <!-- Bogotá -->
+      <div class="campus-card campus-card-sm campus-bg-3">
+        <div class="campus-card-inner" style="padding:24px;">
+          <div>
+            <span style="font-size:12px;color:rgba(255,255,255,.7);">Sede Capital</span>
+            <div class="campus-name-sm">Bogotá</div>
+          </div>
+          <a href="#" class="campus-link">Ver sede →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="campuses-cta">
+    <p>¿Quieres visitarnos?</p>
+    <a href="#" class="btn-lime">
+      Agenda tu Visita
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ NEWS -->
+<div class="news-section" id="nosotros">
+  <div style="max-width:1500px;margin:0 auto;padding:80px clamp(24px,12.1vw,182px);">
+    <div class="section-header">
+      <h2 style="font-size:clamp(28px,3.2vw,48px);">Noticias UNICIENCIA</h2>
+      <p>Mantente al día con las últimas novedades de nuestra universidad</p>
+    </div>
+
+    <div class="news-grid">
+      <!-- News 1 -->
+      <div class="news-card">
+        <div class="news-img" style="background:#f0f0f0;"><img src="imagenes%202/POSTConsejo.webp" alt="Acreditación" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="news-body">
+          <span class="news-tag" style="background:rgba(0,51,114,.08);color:var(--blue);">Acreditación</span>
+          <div class="news-title">UNICIENCIA obtiene acreditación de alta calidad</div>
+          <p class="news-excerpt">El Ministerio de Educación Nacional reconoce a UNICIENCIA como institución de excelencia académica para el período 2026–2032.</p>
+          <div class="news-meta">15 de marzo, 2026</div>
+        </div>
+      </div>
+
+      <!-- News 2 -->
+      <div class="news-card">
+        <div class="news-img" style="background:#f0f0f0;"><img src="imagenes%202/TEDxBucaramanga2025.webp" alt="Innovación" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="news-body">
+          <span class="news-tag" style="background:rgba(107,79,255,.08);color:var(--purple);">Innovación</span>
+          <div class="news-title">Nuevo laboratorio de inteligencia artificial</div>
+          <p class="news-excerpt">Inauguramos el primer laboratorio de IA de la región, equipado con tecnología de vanguardia para investigación y desarrollo.</p>
+          <div class="news-meta">8 de marzo, 2026</div>
+        </div>
+      </div>
+
+      <!-- News 3 -->
+      <div class="news-card">
+        <div class="news-img" style="background:#f0f0f0;"><img src="imagenes%202/Vicepresidenta-ecuador.webp" alt="Internacional" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="news-body">
+          <span class="news-tag" style="background:rgba(255,46,51,.08);color:var(--red);">Internacional</span>
+          <div class="news-title">Estudiantes ganan competencia internacional</div>
+          <p class="news-excerpt">El equipo de Ingeniería de Sistemas conquistó el primer lugar en el hackathon latinoamericano celebrado en Ciudad de México.</p>
+          <div class="news-meta">1 de marzo, 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ CTA -->
+<section class="cta-section">
+  <h2>¿Listo para dar el siguiente paso?</h2>
+  <p>Únete a miles de estudiantes que ya están transformando su futuro. Las inscripciones están abiertas.</p>
+  <div class="cta-btns">
+    <a href="#inscripcion" class="btn-white">
+      Solicita Información
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="#escuelas" class="btn-outline">Agenda una Visita</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ NEWSLETTER -->
+<section class="newsletter-section">
+  <h3>Mantente Informado</h3>
+  <p>Recibe noticias, eventos y oportunidades directamente en tu correo</p>
+  <form class="newsletter-form" onsubmit="return false;">
+    <input type="email" class="newsletter-input" placeholder="tucorreo@ejemplo.com" />
+    <button type="submit" class="btn-lime-sm">Suscribirme</button>
+  </form>
+</section>
+
+<!-- ═══════════════════════════════════════ FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">UNICIENCIA</div>
+      <p>Formando líderes que transforman Colombia y el mundo desde 1972.</p>
+      <div class="footer-social">
+        <div class="social-icon">𝕏</div>
+        <div class="social-icon">📘</div>
+        <div class="social-icon">📸</div>
+        <div class="social-icon">▶️</div>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Programas</h4>
+      <ul>
+        <li><a href="#">Pregrados</a></li>
+        <li><a href="#">Especializaciones</a></li>
+        <li><a href="#">Maestrías</a></li>
+        <li><a href="#">Doctorados</a></li>
+        <li><a href="#">Educación Continua</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Universidad</h4>
+      <ul>
+        <li><a href="#">Acerca de</a></li>
+        <li><a href="#">Sedes</a></li>
+        <li><a href="#">Bienestar</a></li>
+        <li><a href="#">Investigación</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="#">info@uniciencia.edu.co</a></li>
+        <li><a href="#">(+57) 607 657 0000</a></li>
+        <li><a href="#">Carrera 12 # 37-14</a></li>
+        <li><a href="#">Bucaramanga, Colombia</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 UNICIENCIA. Todos los derechos reservados.</p>
+    <div class="footer-legal">
+      <a href="#">Privacidad</a>
+      <a href="#">Términos</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════ SCRIPTS -->
+<script>
+  // ── Hero Slider ──────────────────────────────────────────
+  const hsTrack   = document.getElementById('hsTrack');
+  const hsCurrent = document.getElementById('hsCurrent');
+  const hsBar     = document.getElementById('hsBar');
+  const hsSlides  = document.querySelectorAll('.hs-slide');
+  const HS_TOTAL  = hsSlides.length;
+  let hsCur = 0;
+
+  function hsGoTo(idx) {
+    hsCur = (idx + HS_TOTAL) % HS_TOTAL;
+    hsTrack.style.transform = `translateX(-${hsCur * 100}%)`;
+    hsCurrent.textContent = String(hsCur + 1).padStart(2, '0');
+    hsBar.style.width = `${((hsCur + 1) / HS_TOTAL) * 100}%`;
+  }
+
+  document.getElementById('hsPrev').addEventListener('click', () => hsGoTo(hsCur - 1));
+  document.getElementById('hsNext').addEventListener('click', () => hsGoTo(hsCur + 1));
+
+  let hsTimer = setInterval(() => hsGoTo(hsCur + 1), 5000);
+  const hsEl = document.querySelector('.hero-slider');
+  hsEl.addEventListener('mouseenter', () => clearInterval(hsTimer));
+  hsEl.addEventListener('mouseleave', () => { hsTimer = setInterval(() => hsGoTo(hsCur + 1), 5000); });
+
+  hsGoTo(0);
+
+  // ── Touch / Swipe for slider ─────────────────────────────
+  let touchStartX = 0;
+  hsEl.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  hsEl.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 40) hsGoTo(dx < 0 ? hsCur + 1 : hsCur - 1);
+  }, { passive: true });
+
+  // ── Hamburger Menu ───────────────────────────────────────
+  const hamburger  = document.getElementById('hamburger');
+  const mobileNav  = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    mobileNav.classList.toggle('open');
+  });
+  // Close mobile nav when a link is clicked
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    mobileNav.classList.remove('open');
+  }));
+</script>
+
+</body>
+</html>
